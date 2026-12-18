@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Educational Video Discovery Platform</title>
+    <style>
+      :root {
+        /* Black and white identity. Grays exist only for borders, secondary
+           text and disabled states, per AGENTS.md section 8. */
+        --color-bg: #ffffff;
+        --color-fg: #000000;
+        --color-fg-secondary: #4d4d4d;
+        --color-border: #dcdcdc;
+        --color-border-strong: #000000;
+
+        --font-sans:
+          "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+        --space-3: 1rem;
+        --space-5: 2.5rem;
+
+        --focus-ring: 2px solid var(--color-fg);
+        --focus-ring-offset: 2px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --color-bg: #000000;
+          --color-fg: #ffffff;
+          --color-fg-secondary: #b3b3b3;
+          --color-border: #2e2e2e;
+          --color-border-strong: #ffffff;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-fg);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--color-fg);
+      }
+
+      :focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: var(--focus-ring-offset);
+      }
+
+      h1 {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      main {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: var(--space-5);
+        text-align: center;
+        gap: var(--space-3);
+      }
+
+      p {
+        color: var(--color-fg-secondary);
+        max-width: 32rem;
+        margin: 0;
+      }
+
+      #status {
+        font-size: 0.85rem;
+        color: var(--color-fg-secondary);
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        padding: 0.5rem 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Educational Video Discovery Platform</h1>
+      <p>
+        Repository foundation. No catalog, accounts or YouTube integration
+        yet — this page exists to confirm the deployment pipeline works.
+      </p>
+      <div id="status">checking setup…</div>
+    </main>
+
+    <script>
+      /**
+       * No catalog, no Supabase client, no YouTube integration yet.
+       * This only proves the static page deploys and runs.
+       *
+       * When Supabase wiring starts (M1+), the browser only ever receives
+       * the Supabase URL and anon key here — never the service-role key,
+       * which must stay server-side (see AGENTS.md section 5.1).
+       *
+       *   const SUPABASE_URL = "https://<project-ref>.supabase.co";
+       *   const SUPABASE_ANON_KEY = "<anon-key>";
+       *
+       * and the Supabase JS client loaded as a separate script tag in
+       * <head>, pointing at the pinned, exact-version UMD build on
+       * cdn.jsdelivr.net/npm/@supabase/supabase-js — verify the current
+       * version before using it; do not add that tag here inline.
+       */
+      const statusEl = document.getElementById("status");
+      statusEl.textContent = "Static page loaded. No backend connected yet.";
+    </script>
+  </body>
+</html>
